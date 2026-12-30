@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Plan from '../components/Plan.astro';
+import { url } from '../lib/url.js';
+---
+<Base path="/404/" index={false} title="Такой страницы нет | IP REESTR" desc="Страница не найдена.">
+  <PageHead title="Такой страницы нет" lead="Возможно, адрес изменился или в ссылке опечатка." plan>
+    <p><a class="btn" href={url('/')}>На главную</a></p>
+    <Plan slot="art" only="none" view="-40 236 733 564" frame={false} label="План двора без кабельных трасс" />
+  </PageHead>
+</Base>

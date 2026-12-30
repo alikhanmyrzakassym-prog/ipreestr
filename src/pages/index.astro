@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Tiles from '../components/Tiles.astro';
+import Stages from '../components/Stages.astro';
+import Builders from '../components/Builders.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import Service from '../components/Service.astro';
+import Faq from '../components/Faq.astro';
+import Objects from '../components/Objects.astro';
+import { objects } from '../data/objects.js';
+import { objectsPage } from '../data/copy.js';
+import { url } from '../lib/url.js';
+---
+<Base path="/" title="Слаботочные системы в Шымкенте для строительных компаний | IP REESTR" desc="СКС, видеонаблюдение, СКУД, домофоны и охранная сигнализация для строительных объектов. Поставка, монтаж и обслуживание. Шымкент, Спортивная, 2.">
+  <Hero />
+  <Tiles />
+  {objects.length > 0 && (
+    <section class="band done">
+      <div class="wrap">
+        <div class="head"><h2>{objectsPage.title}</h2><p class="lead note">{objectsPage.lead}</p></div>
+        <Objects limit={3} />
+        {objects.length > 3 && <p class="all"><a class="btn ghost" href={url('/obekty/')}>{objectsPage.more}</a></p>}
+      </div>
+    </section>
+  )}
+  <Stages />
+  <Builders />
+  <Service />
+  <EstimateForm />
+  <Faq />
+</Base>
+
+<style>
+  .done { padding-top: 0; }
+  .all { margin-top: 48px; }
+</style>

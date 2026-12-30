@@ -1,0 +1,25 @@
+---
+import { copy } from '../data/copy.js';
+---
+<section class="band faq" id="voprosy">
+  <div class="wrap grid">
+    <h2>{copy.faqTitle}</h2>
+    <div>
+      {copy.faq.map(([q, a]) => <details name="faq"><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); }
+  details { border-top: 1px solid var(--rule); }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { position: relative; padding: 22px 56px 22px 0; font: 600 clamp(18px, 1.5vw, 21px)/1.35 var(--head); letter-spacing: -.01em; list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before, summary::after { content: ''; position: absolute; right: 8px; top: 50%; width: 20px; height: 2.5px; margin-top: -1px; background: var(--line); border-radius: 2px; transition: transform .2s; }
+  summary::after { transform: rotate(90deg); }
+  details[open] summary::after { transform: none; }
+  summary:hover { color: var(--line); }
+  details p { padding: 0 56px 26px 0; max-width: 40em; color: var(--muted); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

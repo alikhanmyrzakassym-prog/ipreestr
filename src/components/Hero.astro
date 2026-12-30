@@ -1,0 +1,88 @@
+---
+import Plan from './Plan.astro';
+import { copy } from '../data/copy.js';
+import { systems } from '../data/systems.js';
+import { company } from '../data/company.js';
+import { url } from '../lib/url.js';
+const h = copy.hero;
+const phone = company.phones[0];
+---
+<section class="hero blue">
+  <div class="wrap">
+    <div class="say">
+      <h1>{h.title}</h1>
+      <p class="lead">{h.text}</p>
+      <p class="acts">
+        <a class="btn" href="#raschet">{copy.cta}</a>
+        <a class="btn ghost call" href={`tel:${phone.tel}`}>{phone.text}</a>
+        <a class="btn ghost how" href="#etapy">{h.stages}</a>
+      </p>
+    </div>
+    <div class="stage" data-plan>
+      <div class="world"><Plan label={h.plan} /></div>
+    </div>
+    <div class="tips" aria-live="polite">
+      <p data-tip="all">{h.allText}</p>
+      {systems.map((s) => <p data-tip={s.id} hidden>{s.plan} <a class="more" href={url(`/sistemy/${s.slug}/`)}>{h.more}<span class="sr">: {s.name}</span></a></p>)}
+    </div>
+  </div>
+  <div class="hero-tabs" role="group" aria-label="Показать систему на плане">
+    <div class="wrap">
+      <button type="button" aria-pressed="true" data-show="all"><b>{h.all}</b><span>{h.allNote}</span></button>
+      {systems.map((s) => (
+        <button type="button" aria-pressed="false" data-show={s.id}><b>{s.tab}</b><span>{s.tabNote}</span></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* --w: ширина плана. Дорога на плане занимает по высоте от 0.70 до 0.802 этой ширины. */
+  .hero { --w: clamp(560px, min(58.5vw, 92svh), 900px); position: relative; overflow: clip; display: grid; grid-template-rows: 1fr auto; min-height: min(calc(100svh - var(--bar)), 900px); }
+  .hero > .wrap { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); min-height: calc(var(--w) * .802 + 34px); }
+  h1 { font-size: clamp(38px, min(4vw, 7.2svh), 58px); }
+  .say { position: relative; z-index: 1; grid-area: 1 / 1; align-self: start; display: grid; gap: clamp(18px, 2vw, 28px); align-content: center; min-height: calc(var(--w) * .7 + 12px); padding: 20px 16px 20px 0; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .stage { position: relative; grid-area: 1 / 2; }
+  .world { position: absolute; top: 12px; left: -1.5%; width: var(--w); aspect-ratio: 1000 / 800; }
+
+  .how { display: none; }
+  @media (min-width: 1241px) { .call { display: none; } .how { display: inline-flex; } }
+  .tips { position: relative; z-index: 1; grid-area: 1 / 2; align-self: start; display: grid; align-content: center; height: calc(var(--w) * .102); margin: calc(var(--w) * .7 + 12px) 0 0 calc(var(--w) * .35); font-size: 15.5px; line-height: 1.45; color: #dbe8fd; }
+
+  .hero-tabs { position: relative; z-index: 1; background: var(--deep); }
+  .hero-tabs .wrap { display: grid; grid-template-columns: repeat(6, auto); }
+  button { display: grid; gap: 2px; align-content: center; min-height: 84px; padding: 12px clamp(10px, 1.3vw, 20px); border: 0; border-left: 1px solid #ffffff26; border-radius: 0; background: none; color: #fff; text-align: left; cursor: pointer; transition: background-color .15s, color .15s; }
+  button:last-child { border-right: 1px solid #ffffff26; }
+  button b { font: 600 clamp(15px, 1.25vw, 18px)/1.25 var(--head); letter-spacing: -.01em; }
+  button span { font-size: 14px; line-height: 1.3; color: #bdd4f8; }
+  button:hover { background: #ffffff14; }
+  button[aria-pressed='true'] { background: #fff; color: var(--blue); }
+  button[aria-pressed='true'] span { color: #3b5b9c; }
+  button:focus-visible { outline-offset: -5px; }
+
+  /* Тесно: линии дороги не заходят под текст, подпись уходит под дорогу */
+  @media (max-width: 1240px), (max-height: 740px) { .stage { clip-path: inset(-20px -100vw -100vw 0); } }
+  @media (max-width: 1240px) {
+    .hero > .wrap { min-height: calc(var(--w) * .802 + 128px); }
+    .tips { height: auto; margin: calc(var(--w) * .802 + 28px) 0 0 calc(var(--w) * .02); }
+  }
+  @media (max-width: 1100px) { button span { display: none; } button { min-height: 64px; } }
+  @media (max-width: 940px) {
+    .hero { grid-template-rows: none; min-height: 0; }
+    .hero > .wrap { display: contents; }
+    h1 { font-size: clamp(28px, 9vw, 54px); }
+    .say, .stage, .tips { grid-area: auto; }
+    .say { min-height: 0; padding: 36px var(--gut) 32px; }
+    .hero-tabs { order: 1; overflow-x: auto; scrollbar-width: none; }
+    .hero-tabs .wrap { display: flex; padding: 0; }
+    button { flex: none; min-height: 56px; padding-inline: 16px; }
+    button:first-child { padding-left: var(--gut); border-left: 0; }
+    .stage { order: 2; height: clamp(330px, 80vw, 620px); overflow: hidden; clip-path: none; }
+    .world { inset: 0 auto auto 0; width: 100%; transform-origin: 0 0; transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
+    .tips { order: 3; margin: 0; min-height: 124px; align-content: start; padding: 18px var(--gut) 32px; font-size: 16px; }
+  }
+  @media (min-width: 740px) and (max-width: 940px) { button { flex: 1 0 auto; padding-inline: 12px; } }
+  @media (max-width: 460px) { .acts .btn { width: 100%; } }
+  @media (max-width: 380px) { .tips { min-height: 148px; } }
+</style>

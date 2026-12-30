@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { copy, servicePage as t } from '../data/copy.js';
+import { wa } from '../data/company.js';
+import { plain } from '../lib/typo.js';
+const crumbs = [['Сервис', '/servis/']];
+const write = wa(plain(t.msg));
+---
+<Base path="/servis/" title={t.meta.title} desc={t.meta.desc} crumbs={crumbs}>
+  <PageHead title={t.title} lead={t.lead} crumbs={crumbs}>
+    <p><a class="btn" href={write} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />{t.cta}</a></p>
+    <Photo slot="art" name="servis" alt={copy.service.alt} sizes="(min-width: 860px) 53vw, 100vw" eager />
+  </PageHead>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>{t.faultsTitle}</h2></div>
+      <ul class="faults">
+        {t.faults.map(([name, check, send]) => (
+          <li>
+            <h3>{name}</h3>
+            <div><b>{t.checkL}</b><p>{check}</p></div>
+            <div><b>{t.sendL}</b><p>{send}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band blue">
+    <div class="wrap">
+      <div class="head"><h2>{t.careTitle}</h2><p class="lead">{t.careText}</p></div>
+      <ul class="care">{t.care.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+        <li class="call"><a class="btn" href={write} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />{t.cta}</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faults li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 14px clamp(24px, 4vw, 64px); padding: 28px 0; border-top: 1px solid var(--rule); }
+  .faults li:last-child { border-bottom: 1px solid var(--rule); }
+  .faults b { display: block; margin-bottom: 4px; font-weight: 600; color: var(--line); }
+  .faults p { color: var(--muted); }
+  .care { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); }
+  .care li { padding-top: 22px; border-top: 4px solid #fff; }
+  .care p { margin-top: 10px; color: #dbe8fd; }
+  .care .call { border: 0; padding: 0; display: grid; align-content: center; justify-items: start; }
+  @media (max-width: 860px) { .faults li, .care { grid-template-columns: 1fr; } }
+</style>

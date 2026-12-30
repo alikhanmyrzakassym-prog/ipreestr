@@ -1,0 +1,28 @@
+---
+import Photo from './Photo.astro';
+import { objects } from '../data/objects.js';
+import { systems } from '../data/systems.js';
+import { objectsPage as t } from '../data/copy.js';
+const { limit = Infinity } = Astro.props;
+const name = Object.fromEntries(systems.map((s) => [s.id, s.formName]));
+---
+<ul class="objects">
+  {objects.slice(0, limit).map((o) => (
+    <li>
+      {o.photo && <Photo name={o.photo} alt={o.alt} sizes="(min-width: 760px) 50vw, 100vw" />}
+      <h3>{o.name}</h3>
+      <p>{o.city}, {o.year}</p>
+      <p>{o.volume}</p>
+      {o.client && <p>{t.client}: {o.client}</p>}
+      <p class="sys">{o.systems.map((id) => <span>{name[id]}</span>)}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .objects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px clamp(16px, 2vw, 28px); }
+  .objects :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+  p { margin-top: 6px; color: var(--muted); }
+  .sys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sys span { padding: 4px 14px; border: 1.5px solid #8ba5d3; border-radius: 20px; font-size: 15px; color: var(--ink); }
+</style>

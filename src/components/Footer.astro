@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import Contacts from './Contacts.astro';
+import { nav } from '../data/nav.js';
+import { systems } from '../data/systems.js';
+import { copy } from '../data/copy.js';
+import { url } from '../lib/url.js';
+const { contacts = true } = Astro.props;
+---
+<footer class:list={['site-foot', 'blue', { short: !contacts }]} id="kontakty">
+  <div class="wrap">
+    {contacts && <Contacts />}
+    <div class="low">
+      <div class="about">
+        <Logo height={44} />
+        <p>{copy.footer}</p>
+      </div>
+      <nav aria-label="Системы"><ul>{systems.map((s) => <li><a href={url(`/sistemy/${s.slug}/`)}>{s.name}</a></li>)}</ul></nav>
+      <nav aria-label="Разделы"><ul>{nav.map(([href, text]) => <li><a href={url(href)}>{text}</a></li>)}</ul></nav>
+    </div>
+    <p class="photos">{copy.photos}</p>
+  </div>
+</footer>
+
+<style>
+  .site-foot { --cut: #143680; background: var(--deep); padding-block: var(--band) 32px; }
+  .short { padding-top: 24px; }
+  .short .low { margin-top: 0; border-top: 0; }
+  .low { display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: 32px clamp(24px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); padding-top: 40px; border-top: 1px solid #ffffff30; }
+  .about { display: grid; gap: 18px; align-content: start; }
+  .about p { max-width: 22em; color: #c9dcfa; }
+  li a { display: inline-block; padding: 5px 0; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .photos { margin-top: 48px; font-size: 14px; color: #b3ccf4; }
+  @media (max-width: 760px) { .low { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 460px) { .low { grid-template-columns: 1fr; } }
+</style>

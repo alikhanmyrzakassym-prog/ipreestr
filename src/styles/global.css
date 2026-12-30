@@ -1,0 +1,76 @@
+@import '@fontsource-variable/geologica';
+@import '@fontsource-variable/golos-text';
+
+:root {
+  color-scheme: light;
+  --blue: #1c47a3;
+  --deep: #143680;
+  --line: #2562cc;
+  --sky: #52a7f7;
+  --ink: #0b1d45;
+  --muted: #46567a;
+  --rule: #cfdcf2;
+  --head: 'Geologica Variable', 'Segoe UI', Roboto, Arial, sans-serif;
+  --body: 'Golos Text Variable', 'Segoe UI', Roboto, Arial, sans-serif;
+  --gut: clamp(20px, 4.4vw, 64px);
+  --max: 1320px;
+  --band: clamp(72px, 9vw, 132px);
+  --bar: 76px;
+}
+@view-transition { navigation: auto; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--bar) + 20px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; background: var(--rule); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.5vw, 62px); line-height: 1.06; }
+h2 { font-size: clamp(29px, 3.5vw, 48px); line-height: 1.1; }
+h3 { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.25; letter-spacing: -.012em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
+.band { padding-block: var(--band); }
+.blue { background: var(--blue); color: #fff; }
+.blue :focus-visible { outline-color: #fff; }
+.lead { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.55; max-width: 36em; }
+.note { color: var(--muted); }
+.head { display: grid; gap: 16px; margin-bottom: clamp(36px, 4.5vw, 64px); }
+.head .lead { max-width: 40em; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 20; background: #fff; color: var(--blue); padding: 12px 18px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 26px; border: 1.5px solid transparent; border-radius: 10px; background: var(--line); color: #fff; font: 600 17px/1.25 var(--body); text-decoration: none; text-align: center; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.btn svg { flex: none; }
+.btn:hover { background: var(--deep); }
+.blue .btn { background: #fff; color: var(--blue); }
+.blue .btn:hover { background: #dceafe; }
+.btn.ghost { background: none; border-color: currentColor; color: var(--line); }
+.btn.ghost:hover { background: var(--line); border-color: var(--line); color: #fff; }
+.blue .btn.ghost { background: none; color: #fff; border-color: #7fa9ee; }
+.blue .btn.ghost:hover { background: #fff; border-color: #fff; color: var(--blue); }
+.more { font-weight: 600; color: var(--line); }
+.more.solo { display: inline-block; padding: 8px 0; }
+.more:hover { color: var(--deep); text-decoration-thickness: 2px; }
+.blue .more { color: #fff; }
+
+/* Список, где маркер повторяет узел из логотипа */
+.nodes { display: grid; gap: 14px; }
+.nodes li { position: relative; padding-left: 34px; }
+.nodes li::before { content: ''; position: absolute; left: 0; top: .32em; width: 17px; height: 17px; border: 4.5px solid var(--line); border-radius: 50%; }
+.blue .nodes li::before { border-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
+}
+@media print {
+  .site-head, .site-foot nav, .hero-tabs { display: none; }
+}

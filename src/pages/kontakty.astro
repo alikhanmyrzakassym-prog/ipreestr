@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Contacts from '../components/Contacts.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+const crumbs = [['Контакты', '/kontakty/']];
+---
+<Base path="/kontakty/" title="Контакты IP REESTR: Шымкент, Спортивная, 2" desc="Телефоны, WhatsApp и адрес IP REESTR в Шымкенте. Поставка, монтаж и обслуживание слаботочных систем для строительных объектов." crumbs={crumbs} contacts={false}>
+  <section class="blue top"><div class="wrap"><Contacts level={1} /></div></section>
+  <EstimateForm />
+</Base>
+
+<style>
+  .top { padding-block: clamp(40px, 5vw, 80px) clamp(64px, 8vw, 120px); }
+</style>

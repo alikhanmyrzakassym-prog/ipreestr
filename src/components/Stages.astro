@@ -1,0 +1,62 @@
+---
+import { copy } from '../data/copy.js';
+const { top = false } = Astro.props;
+const s = copy.stages;
+// Высота узлов повторяет ход линии в логотипе: вверх, вниз, вверх
+const y = [168, 72, 134, 46, 14];
+const H = 210;
+const pts = y.map((v, i) => `${i * 200} ${v}`).join('L');
+---
+<section class:list={['band', 'stages', { top }]} id="etapy">
+  <div class="wrap">
+    <div class="head"><h2>{s.title}</h2><p class="lead note">{s.text}</p></div>
+    <div class="route" data-stages>
+      <svg class="cable" viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="stage-line" gradientUnits="userSpaceOnUse" x1="-200" x2="1000" y1="0" y2="0"><stop stop-color="#52a7f7" /><stop offset=".45" stop-color="#2562cc" /></linearGradient></defs>
+        <path d={`M-400 ${168 + 192}L${pts}L1200 -40`} vector-effect="non-scaling-stroke" />
+      </svg>
+      <ol style={`--h:${H}px`}>
+        {s.list.map(([name, text, need], i) => (
+          <li style={`--y:${y[i]}px;--i:${i}`}>
+            <h3>{name}</h3>
+            <p>{text}</p>
+            <p class="need"><b>{s.need}</b> {need}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stages { overflow-x: clip; }
+  .stages:not(.top) { padding-top: 0; }
+  .route { position: relative; }
+  .cable { position: absolute; left: 15px; top: 0; width: 100%; height: 210px; overflow: visible; }
+  .cable path { fill: none; stroke: url(#stage-line); stroke-width: 11; stroke-linejoin: round; }
+  ol { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: calc(var(--h) + 26px); }
+  li { position: relative; padding-right: clamp(16px, 2.2vw, 32px); display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
+  li::before { content: ''; position: absolute; left: -3px; top: calc(var(--y) - var(--h) - 26px - 18px); width: 36px; height: 36px; border: 10px solid var(--line); border-radius: 50%; background: #fff; }
+  li:first-child::before { border-color: #3f8ae6; }
+  li::after { content: ''; position: absolute; left: 14.5px; top: calc(var(--y) - var(--h) - 26px + 26px); height: calc(var(--h) + 26px - var(--y) - 38px); width: 1.5px; background: var(--rule); }
+  .need { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; color: var(--muted); }
+  .need b { display: block; font-weight: 600; color: var(--ink); }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 961px) {
+    .cable { clip-path: inset(-400px -100vw -400px -100vw); transition: clip-path 1.5s linear; }
+    li::before { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1) calc(.45s + var(--i) * .2s); }
+    .wait .cable { clip-path: inset(-400px 100% -400px -100vw); }
+    .wait li::before { transform: scale(0); }
+  }
+  @media (max-width: 960px) {
+    .cable { display: none; }
+    ol { grid-template-columns: 1fr; padding-top: 0; }
+    li { grid-row: auto; grid-template-rows: none; padding: 0 0 36px 52px; }
+    li:last-child { padding-bottom: 0; }
+    li::before { left: 0; top: -3px; width: 32px; height: 32px; border-width: 9px; z-index: 1; }
+    li::after { left: 11.5px; top: 14px; height: 100%; width: 9px; background: var(--line); }
+    li:first-child::after { background: linear-gradient(#3f8ae6, var(--line)); }
+    li:last-child::after { display: none; }
+    .need { border: 0; padding-top: 0; }
+  }
+</style>

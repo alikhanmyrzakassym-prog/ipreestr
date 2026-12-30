@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import geo from '@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url';
+import golos from '@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/company.js';
+import { systems } from '../data/systems.js';
+import { url, abs } from '../lib/url.js';
+import { plain } from '../lib/typo.js';
+
+const { path, crumbs = [], schema = [], index = true, contacts = true } = Astro.props;
+const title = plain(Astro.props.title);
+const desc = plain(Astro.props.desc);
+const live = Boolean(import.meta.env.SITE);
+const canonical = abs(path);
+const business = {
+  '@type': 'LocalBusiness',
+  '@id': abs('/') ? `${abs('/')}#company` : undefined,
+  name: company.name,
+  description: 'Поставка, монтаж и обслуживание слаботочных систем для строительных объектов.',
+  url: abs('/') || undefined,
+  logo: abs('/logo.png') || undefined,
+  image: abs('/og.png') || undefined,
+  telephone: company.phones.map((p) => p.tel),
+  email: company.email || undefined,
+  address: { '@type': 'PostalAddress', streetAddress: company.street, addressLocality: company.city, addressCountry: 'KZ' },
+  sameAs: [`https://www.instagram.com/${company.instagram}/`],
+  makesOffer: systems.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name } })),
+};
+const trail = live && crumbs.length > 0 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Главная', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(href) })),
+};
+const graph = { '@context': 'https://schema.org', '@graph': [business, trail, ...schema].filter(Boolean) };
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    {(!live || !index) && <meta name="robots" content="noindex" />}
+    {canonical && index && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_KZ" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {live && (
+      <>
+        <meta property="og:image" content={abs('/og.png')} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="План дома с трассами слаботочных систем и логотип IP REESTR" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    <meta name="theme-color" content="#1c47a3" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="preload" href={geo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={golos} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={plain(JSON.stringify(graph)).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">К содержанию</a>
+    <Header path={path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer contacts={contacts} />
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>

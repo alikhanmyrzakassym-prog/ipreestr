@@ -1,0 +1,49 @@
+---
+import { url } from '../lib/url.js';
+const { title, lead, crumbs = [], plan = false } = Astro.props;
+const art = Astro.slots.has('art');
+---
+<section class:list={['page-head', 'blue', { art, plan }]}>
+  <div class="wrap">
+    <div class="say">
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Вы здесь"><ol>
+          <li><a href={url('/')}>Главная</a></li>
+          {crumbs.slice(0, -1).map(([name, href]) => <li><a href={url(href)}>{name}</a></li>)}
+        </ol></nav>
+      )}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+  {art && <div class="pic"><slot name="art" /></div>}
+</section>
+
+<style>
+  .page-head { position: relative; overflow: clip; }
+  .say { position: relative; z-index: 1; display: grid; gap: clamp(18px, 2vw, 28px); align-content: center; justify-items: start; padding-block: clamp(28px, 4vw, 60px) clamp(48px, 7vw, 100px); max-width: 900px; }
+  h1 { font-size: clamp(32px, 3.8vw, 54px); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 16px; }
+  .crumbs li { display: flex; align-items: center; gap: 10px; color: #b9d1f7; }
+  .crumbs li:not(:last-child)::after { content: '/'; opacity: .7; }
+  .crumbs a { display: block; padding: 6px 0; }
+  .pic { overflow: hidden; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (min-width: 861px) {
+    .art .say { min-height: clamp(420px, 43vw, 600px); padding-bottom: clamp(48px, 5vw, 72px); }
+    .art .wrap { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+    .pic { position: absolute; inset: 0 0 0 auto; width: 53vw; }
+    .plan .pic { mask-image: linear-gradient(90deg, #0000, #000 13%); }
+  }
+  @media (max-width: 860px) {
+    .art .say { padding-bottom: 32px; }
+    .pic { aspect-ratio: 3 / 2; }
+    .plan .pic { mask-image: linear-gradient(#0000, #000 14%); }
+  }
+  @media (max-width: 600px) {
+    .plan .pic { aspect-ratio: 5 / 4; }
+    .pic :global(.names text) { font-size: 20px; }
+  }
+</style>

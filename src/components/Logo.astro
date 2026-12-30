@@ -1,0 +1,25 @@
+---
+// Векторная версия логотипа, перерисована по исходному изображению.
+// --cut: цвет линии, проходящей сквозь облако (совпадает с фоном).
+const { word = true, height = 40 } = Astro.props;
+const w = word ? 224 : 70;
+---
+<svg class="logo" viewBox={`0 0 ${w} 40`} width={(w * height) / 40} height={height} aria-hidden="true" focusable="false">
+  <g transform="translate(-10 -3.15) scale(.0788)">
+    <path fill="currentColor" d="M290 548A162 170.5 0 1 1 321.3 210.2A226 226 0 0 1 760.8 218.9A153 153 0 0 1 866 177A84 84 0 0 1 945.4 288.7A141 141 0 0 1 867 548Z" />
+    <g fill="none" stroke="var(--cut, #1c47a3)">
+      <path stroke-width="48" d="M150 550L504 275L689 434L881 252" />
+      <g fill="currentColor" stroke-width="33"><circle cx="504" cy="275" r="41" /><circle cx="689" cy="434" r="38" /><circle cx="881" cy="252" r="37" /></g>
+    </g>
+  </g>
+  {word && (
+    <g fill="currentColor" transform="translate(84.5 9.8) scale(.0425)">
+      <path d="M0 0H127V480H0ZM187 0H449A170 170 0 0 1 449 340H312V480H187ZM312 103V235H429A66 66 0 0 0 429 103Z" fill-rule="evenodd" />
+      <path d="M787 0H1055A160 160 0 0 1 1110 310L1227 480H1088L973 330Q963 317 945 317H908V480H787ZM908 103V223H1035A60 60 0 0 0 1035 103Z" fill-rule="evenodd" />
+      <path d="M1277 0H1621V104H1397V187H1592V288H1397V376H1621V480H1277ZM1689 0H2026V104H1805V187H1997V288H1805V376H2026V480H1689Z" />
+      <path d="M2403 0H2215C2130 0 2073 57 2073 140C2073 230 2130 283 2215 288L2295 294C2323 296 2338 313 2338 336C2338 360 2321 376 2295 376H2089V480H2310C2398 480 2455 423 2455 337C2455 248 2400 192 2310 187L2230 182C2205 180 2190 165 2190 143C2190 120 2207 105 2232 105H2403Z" />
+      <path d="M2453 0H2795V104H2682V480H2565V104H2453Z" />
+      <path d="M2842 0H3077A160 160 0 0 1 3135 307L3247 480H3118L3005 330Q2995 317 2977 317H2957V480H2842ZM2957 103V223H3062A60 60 0 0 0 3062 103Z" fill-rule="evenodd" />
+    </g>
+  )}
+</svg>

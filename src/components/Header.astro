@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/nav.js';
+import { company, wa } from '../data/company.js';
+import { url } from '../lib/url.js';
+const { path } = Astro.props;
+const current = (href) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+const phone = company.phones[0];
+---
+<header class="site-head blue">
+  <div class="wrap">
+    <a class="brand" href={url('/')} aria-label="IP REESTR, на главную"><Logo height={40} /></a>
+    <nav class="links" aria-label="Основное меню">
+      <ul>{nav.map(([href, text]) => <li><a href={url(href)} aria-current={current(href)}>{text}</a></li>)}</ul>
+    </nav>
+    <a class="tel" href={`tel:${phone.tel}`}>{phone.text}</a>
+    <a class="btn go" href={wa()} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+    <details class="menu">
+      <summary><Icon name="menu" size={24} /><span class="sr">Меню</span></summary>
+      <nav aria-label="Меню">
+        <ul>{nav.map(([href, text]) => <li><a href={url(href)} aria-current={current(href)}>{text}</a></li>)}</ul>
+        <p>{company.phones.map((p) => <a href={`tel:${p.tel}`}>{p.text}</a>)}</p>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-head { position: sticky; top: 0; z-index: 10; height: var(--bar); }
+  .wrap { height: 100%; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
+  .brand { display: block; padding-block: 6px; margin-right: auto; }
+  .links ul { display: flex; gap: clamp(16px, 2.2vw, 34px); }
+  .links a { display: block; padding: 10px 0; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; }
+  .links a:hover { border-color: #7fa9ee; }
+  .links a[aria-current] { border-color: #fff; }
+  .tel { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .tel:hover { text-decoration: underline; }
+  .go { min-height: 46px; padding: 8px 18px; font-size: 16px; }
+  .menu { display: none; }
+  @media (max-width: 1240px) { .tel { display: none; } }
+  @media (max-width: 940px) {
+    .links { display: none; }
+    .menu { display: block; }
+    .menu summary { display: grid; place-items: center; width: 46px; height: 46px; margin-right: -10px; list-style: none; cursor: pointer; border-radius: 8px; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu nav { position: absolute; inset: var(--bar) 0 auto; background: var(--deep); padding: 12px var(--gut) 28px; box-shadow: 0 24px 40px #0b1d4555; }
+    .menu li a { display: block; padding: 15px 0; font: 600 22px/1.25 var(--head); text-decoration: none; border-bottom: 1px solid #ffffff26; }
+    .menu li a[aria-current] { text-decoration: underline; }
+    .menu p { display: grid; gap: 4px; padding-top: 18px; font-weight: 600; }
+    .menu p a { padding: 8px 0; text-decoration: none; }
+  }
+  @media (max-width: 460px) {
+    .brand :global(svg) { width: 180px; height: 32px; }
+    .go { min-height: 44px; width: 46px; padding: 0; }
+    .go span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

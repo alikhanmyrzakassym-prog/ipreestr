@@ -1,0 +1,16 @@
+---
+// Страница /obekty/ собирается, только если в src/data/objects.js есть записи
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Objects from '../components/Objects.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import { objects } from '../data/objects.js';
+import { objectsPage as t } from '../data/copy.js';
+export const getStaticPaths = () => (objects.length ? [{ params: { obekty: 'obekty' } }] : []);
+const crumbs = [['Объекты', '/obekty/']];
+---
+<Base path="/obekty/" title={t.meta.title} desc={t.meta.desc} crumbs={crumbs}>
+  <PageHead title={t.title} lead={t.lead} crumbs={crumbs} />
+  <section class="band"><div class="wrap"><Objects /></div></section>
+  <EstimateForm />
+</Base>

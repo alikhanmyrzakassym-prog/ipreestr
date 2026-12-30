@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro';
+import { copy } from '../data/copy.js';
+import { systems } from '../data/systems.js';
+import { url } from '../lib/url.js';
+---
+<section class="band" id="sistemy">
+  <div class="wrap">
+    <div class="head"><h2>{copy.systems.title}</h2><p class="lead note">{copy.systems.text}</p></div>
+    <ul class="tiles">
+      {systems.map((s, i) => (
+        <li>
+          <a href={url(`/sistemy/${s.slug}/`)}>
+            <figure><Photo name={s.img} alt={s.alt} sizes={i < 2 ? '(min-width: 760px) 58vw, 100vw' : '(min-width: 760px) 33vw, 100vw'} /></figure>
+            <h3>{s.name}</h3>
+            <p>{s.short}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4.2vw, 60px) clamp(16px, 2vw, 28px); }
+  li { grid-column: span 4; }
+  li:nth-child(1) { grid-column: span 7; }
+  li:nth-child(2) { grid-column: span 5; }
+  a { display: block; text-decoration: none; }
+  figure { overflow: hidden; border-radius: 10px; height: clamp(200px, 20vw, 290px); }
+  li:nth-child(-n + 2) figure { height: clamp(240px, 31vw, 440px); }
+  figure :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+  h3 { margin-top: 20px; }
+  li:nth-child(-n + 2) h3 { font-size: clamp(22px, 2.1vw, 30px); }
+  p { margin-top: 8px; color: var(--muted); max-width: 32em; }
+  a:hover h3 { color: var(--line); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:hover figure :global(img) { transform: scale(1.035); }
+  @media (max-width: 900px) { li, li:nth-child(1), li:nth-child(2) { grid-column: span 6; } li:nth-child(1) { grid-column: 1 / -1; } li:nth-child(1) figure { height: clamp(210px, 38vw, 340px); } li:nth-child(n + 2) figure { height: 26vw; } li:nth-child(n) h3 { font-size: 22px; } }
+  @media (max-width: 600px) { .tiles li { grid-column: 1 / -1; } .tiles li:nth-child(n) figure { height: 58vw; } h3 { margin-top: 16px; } }
+</style>
