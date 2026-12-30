@@ -38,7 +38,7 @@ const need = Object.fromEntries(objectTypes.map((t) => [t.name, Object.keys(t.ne
         </fieldset>
         <p>
           <label for="f-city">{f.city}</label>
-          <input id="f-city" name="city" value={company.city} autocomplete="address-level2" />
+          <input id="f-city" name="city" type="text" value={company.city} autocomplete="address-level2" />
         </p>
         <p>
           <label for="f-comment">{f.comment}</label>

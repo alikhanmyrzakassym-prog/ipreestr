@@ -22,6 +22,7 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: calc(var(--bar) + 20px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
+@supports not (overflow: clip) { body { overflow-x: hidden; } } /* Safari до 16 */
 img, svg { display: block; max-width: 100%; }
 img { height: auto; background: var(--rule); }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
@@ -34,6 +35,7 @@ p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+main:focus-visible { outline: none; }
 
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
 .band { padding-block: var(--band); }

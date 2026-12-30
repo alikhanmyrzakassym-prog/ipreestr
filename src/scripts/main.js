@@ -1,5 +1,6 @@
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 const store = {
   get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* хранилище недоступно */ } },
@@ -40,11 +41,20 @@ function plan() {
     svg.classList.add('run');
     frame();
   };
+  // После выбора подвинуть страницу ровно настолько, чтобы были видны и план, и вкладки
+  const reveal = (row) => {
+    const bar = $('.site-head').offsetHeight, plan = stage.getBoundingClientRect(), tabs = row.getBoundingClientRect();
+    let by;
+    if (tabs.top > plan.top) by = -Math.min(bar - plan.top, innerHeight - tabs.bottom);
+    else by = Math.min($('[data-tip]:not([hidden])').getBoundingClientRect().bottom + 20 - innerHeight, tabs.top - bar);
+    if (tabs.top > plan.top ? by < -8 : by > 8) scrollBy({ top: by, behavior: smooth() });
+  };
   for (const b of buttons) {
     b.addEventListener('click', () => {
       show(b.dataset.show);
       const row = b.parentElement.parentElement;
-      row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+      row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: smooth() });
+      reveal(row);
     });
   }
   addEventListener('resize', frame);

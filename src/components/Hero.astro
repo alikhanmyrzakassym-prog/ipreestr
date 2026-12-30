@@ -38,7 +38,7 @@ const phone = company.phones[0];
 
 <style>
   /* --w: ширина плана. Дорога на плане занимает по высоте от 0.70 до 0.802 этой ширины. */
-  .hero { --w: clamp(560px, min(58.5vw, 92svh), 900px); position: relative; overflow: clip; display: grid; grid-template-rows: 1fr auto; min-height: min(calc(100svh - var(--bar)), 900px); }
+  .hero { --w: clamp(560px, min(58.5vw, 92svh), 900px); position: relative; overflow: hidden; display: grid; grid-template-rows: 1fr auto; min-height: min(calc(100svh - var(--bar)), 900px); }
   .hero > .wrap { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); min-height: calc(var(--w) * .802 + 34px); }
   h1 { font-size: clamp(38px, min(4vw, 7.2svh), 58px); }
   .say { position: relative; z-index: 1; grid-area: 1 / 1; align-self: start; display: grid; gap: clamp(18px, 2vw, 28px); align-content: center; min-height: calc(var(--w) * .7 + 12px); padding: 20px 16px 20px 0; }
@@ -73,7 +73,7 @@ const phone = company.phones[0];
     .hero > .wrap { display: contents; }
     h1 { font-size: clamp(28px, 9vw, 54px); }
     .say, .stage, .tips { grid-area: auto; }
-    .say { min-height: 0; padding: 36px var(--gut) 32px; }
+    .say { min-height: 0; padding: clamp(24px, 5vw, 36px) var(--gut); }
     .hero-tabs { order: 1; overflow-x: auto; scrollbar-width: none; }
     .hero-tabs .wrap { display: flex; padding: 0; }
     button { flex: none; min-height: 56px; padding-inline: 16px; }
